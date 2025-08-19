@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Chave Pix WhatsApp Realista</title>
+<style>
+  body {
+    font-family: "Arial", sans-serif;
+    background-color: #e5ddd5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .pix-container {
+    background-color: #075e54;
+    color: #fff;
+    border-radius: 16px;
+    width: 320px;
+    padding: 25px 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    text-align: center;
+    position: relative;
+    transition: transform 0.2s;
+  }
+
+  .pix-container:hover {
+    transform: translateY(-3px);
+  }
+
+  .pix-container img {
+    width: 60px;
+    margin-bottom: 15px;
+    animation: bounce 1s infinite alternate;
+  }
+
+  @keyframes bounce {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-5px); }
+  }
+
+  .pix-container h2 {
+    margin: 0 0 8px 0;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .pix-container p {
+    margin: 0 0 20px 0;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .copy-button {
+    background-color: #25d366;
+    border: none;
+    color: #fff;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+
+  .copy-button:hover {
+    background-color: #1ebe57;
+    transform: scale(1.05);
+  }
+
+  .copy-button:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .copied-msg {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #128c7e;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .copied-msg.show {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="pix-container">
+  <div class="copied-msg" id="copiedMsg">Chave copiada!</div>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/9/9e/Pix_Logo.png" alt="Pix">
+  <h2>ASX ADMINISTRAÇÃO</h2>
+  <p>CNPJ: 51.691.821/0001-52</p>
+  <button class="copy-button" onclick="copiarPix()">Copiar chave Pix</button>
+</div>
+
+<script>
+function copiarPix() {
+  const chavePix = "51.691.821/0001-52";
+  navigator.clipboard.writeText(chavePix).then(() => {
+    const msg = document.getElementById("copiedMsg");
+    msg.classList.add("show");
+    setTimeout(() => { msg.classList.remove("show"); }, 1500);
+  });
+}
+</script>
+
+</body>
+</html>
